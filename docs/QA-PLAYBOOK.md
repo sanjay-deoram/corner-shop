@@ -96,13 +96,13 @@ watch it being refused.
 
 **Check**: explain what would happen if you marked `e2e` as required instead of `ci-gate`, and then renamed the job.
 
-## Step 9. Flaky tests and bug reports
+## Step 9. Flaky tests, bugs and fixes
 
-**Read**: [lesson 9](09-flaky-tests.md) and [lesson 10](10-bugs.md).
-**Do**: write three real bug reports for bugs from the hunt. Give one to a developer who does not know this project, and
-ask them to reproduce it. Do not help.
+**Read**: [lesson 9](09-flaky-tests.md), [lesson 10](10-bugs.md) and [lesson 13](13-day-to-day.md).
+**Do**: put the old code of lesson 13 back and see three tests turn red. Then write three real bug reports for bugs from
+the hunt. Give one to a developer who does not know this project, and ask them to reproduce it. Do not help.
 
-**Check**: they managed within two minutes.
+**Check**: they managed within two minutes. And you can explain why the bug in lesson 13 did not get a browser test.
 
 ## Step 10. The final exam
 
@@ -271,10 +271,23 @@ The full version is in [lesson 12](12-at-your-company.md). In short:
 - [ ] No fixed waits, no real clock, no conditions
 - [ ] A lower level could not catch this just as well
 
+## When a bug comes in
+
+- [ ] If customers are losing money or data now, we rolled back first
+- [ ] I can reproduce it with the fewest possible steps
+- [ ] I know which layer is wrong, and so where the test belongs
+- [ ] There is a test that fails because of it
+
+## When a fix is ready
+
+- [ ] The regression test is in the same pull request, at the lowest level that shows the bug
+- [ ] I saw it fail without the fix
+- [ ] I repeated the original steps by hand, and the cases next to them
+- [ ] I looked for the same mistake elsewhere
+
 ## Before merging
 
 - [ ] The riskiest part of the change has a test
-- [ ] A bug fix comes with a test that failed before
 - [ ] I tried the change by hand once, including one thing that should fail
 - [ ] CI is green, without "just run it again"
 

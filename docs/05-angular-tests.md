@@ -50,7 +50,7 @@ and a bad value there would break the site for that customer on **every** visit.
 ## What these tests cannot see
 
 jsdom has no layout and no CSS. An invisible layer over the whole page swallows every click in a real browser, and
-all 37 of these tests still pass. That is bug 11, and it is why the next level exists.
+all 40 of these tests still pass. That is bug 11, and it is why the next level exists.
 
 The contract is another blind spot: here **you** invent the server's answers. If you invent a field that does not
 exist, the test passes and the site is broken. Using the generated types for test data (`aProduct()`, `aPrice()`)

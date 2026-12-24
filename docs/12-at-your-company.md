@@ -82,4 +82,4 @@ customer.
 - Testing what is easy instead of what is risky.
 - Saying "it passed the tests" when you mean "it works". Know what your tests do not cover, and say so.
 
-Now put it all together: [the QA playbook](QA-PLAYBOOK.md)
+Next: [Day to day](13-day-to-day.md)

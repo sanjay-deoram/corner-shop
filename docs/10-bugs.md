@@ -51,6 +51,8 @@ Ask "**how could this get through?**", not "who did it?". Usually it is one of t
 
 Then look for relatives. A missing owner check on orders? Check invoices, addresses and returns today.
 
+[Lesson 13](13-day-to-day.md) follows one real bug from the report to the regression test.
+
 ## Try it
 
 The bug hunt in [exercises/README.md](../exercises/README.md). Write a real report for at least three of them.

@@ -97,6 +97,18 @@ state in between. Forbidden: cancelling twice, cancelling a failed order.
 The late click is the interesting one: the page was opened at minute 29 and clicked at minute 31. Hiding a button is never
 a check. The server decides.
 
+## Lesson 13: the last relative
+
+**1.** The search text. The box stops at 100 characters, but the address does not, and the API refuses anything longer. So a
+link with a very long `?q=` ends in "We could not load the products", with a "Try again" button that cannot work.
+
+It belongs in an Angular test, like the others: open the page with a `q` of 101 characters and check what is sent, or what
+the customer is told. Cutting the text to 100 characters is enough for a fix. Severity is low, so "we know, and we leave it"
+is also a fair answer, if you wrote it down.
+
+**2.** It says `1 products`. That gets its own small pull request, so that both changes stay easy to read and to undo. A test
+is not worth it.
+
 ## Lesson 2: product reviews
 
 **Questions**: Whole stars or halves? From 1 or from 0? Is a text of only spaces a text? Do 500 characters include emoji,

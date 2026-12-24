@@ -7,7 +7,7 @@ You can now write tests at four levels. This lesson is about **where** each test
 | Level       | Here      | Time       | Proves                             | Cannot see                         |
 | ----------- | --------- | ---------- | ---------------------------------- | ---------------------------------- |
 | Unit        | 252 tests | about 1 s  | Business rules                     | Database, HTTP, screen             |
-| Angular     | 37 tests  | about 2 s  | What a page does in each situation | CSS, layout, the real API          |
+| Angular     | 40 tests  | about 2 s  | What a page does in each situation | CSS, layout, the real API          |
 | Integration | 60 tests  | about 10 s | API, SQL, security, contract       | The website                        |
 | E2E         | 18 tests  | about 20 s | Everything together                | Rare combinations, too slow for it |
 
