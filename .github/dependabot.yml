@@ -6,6 +6,10 @@ updates:
     groups:
       angular: { patterns: ['@angular/*', 'angular-eslint', 'typescript'] }
       npm-minor: { update-types: [minor, patch] }
+    ignore:
+      # Each Angular version supports one TypeScript range, so `ng update` raises the major version, not Dependabot.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: nuget
     directory: /
     schedule: { interval: weekly }
