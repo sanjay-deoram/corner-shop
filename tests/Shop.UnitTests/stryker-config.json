@@ -1,0 +1,9 @@
+{
+  "stryker-config": {
+    "project": "Shop.Domain.csproj",
+    "test-runner": "mtp",
+    "ignore-mutations": ["string"],
+    "reporters": ["html", "json", "cleartext"],
+    "thresholds": { "high": 95, "low": 90, "break": 90 }
+  }
+}

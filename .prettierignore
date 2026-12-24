@@ -1,0 +1,12 @@
+**/bin
+**/obj
+dist
+.angular
+coverage
+StrykerOutput
+playwright-report
+test-results
+package-lock.json
+contracts/openapi.json
+src/web/src/app/api/schema.d.ts
+exercises/bugs/*.patch

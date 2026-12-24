@@ -1,0 +1,12 @@
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.angular
+.git
+.github
+docs
+exercises
+tests/**
+!tests/e2e/package.json
+StrykerOutput

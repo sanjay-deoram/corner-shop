@@ -1,0 +1,28 @@
+name: Set up toolchain
+description: Installs .NET, Node and npm packages the same way in every job.
+
+inputs:
+  dotnet:
+    description: Install the .NET SDK ('true' or 'false').
+    default: 'true'
+  node:
+    description: Install Node and npm packages ('true' or 'false').
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    - if: inputs.dotnet == 'true'
+      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+      with:
+        global-json-file: global.json
+
+    - if: inputs.node == 'true'
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+
+    - if: inputs.node == 'true'
+      shell: bash
+      run: npm ci --no-audit --no-fund

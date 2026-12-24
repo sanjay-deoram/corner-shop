@@ -1,0 +1,11 @@
+--- a/src/api/Shop.Domain/Pricing/PriceCalculator.cs
++++ b/src/api/Shop.Domain/Pricing/PriceCalculator.cs
+@@ -64,7 +64,7 @@ public sealed class PriceCalculator(TimeProvider clock)
+     };
+ 
+     private static decimal ShippingFor(Coupon? coupon, decimal discountedSubtotal) =>
+-        coupon?.Kind == CouponKind.FreeShipping || discountedSubtotal >= FreeShippingThreshold
++        coupon?.Kind == CouponKind.FreeShipping || discountedSubtotal > FreeShippingThreshold
+             ? 0m
+             : FlatShipping;
+ 

@@ -1,0 +1,10 @@
+--- a/src/api/Shop.Api/Orders/CheckoutService.cs
++++ b/src/api/Shop.Api/Orders/CheckoutService.cs
+@@ -117,7 +117,6 @@ public sealed class CheckoutService(
+                 break;
+             case PaymentOutcome.Declined:
+                 order.MarkPaymentFailed();
+-                await ReturnStockAsync(order, ct);
+                 break;
+             default:
+                 // Keep the stock. If the charge did go through, the customer has bought these items.

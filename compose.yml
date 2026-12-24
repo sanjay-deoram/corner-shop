@@ -1,0 +1,47 @@
+# `docker compose up -d db`            -> just the database, for everyday development
+# `docker compose --profile app up`   -> the full shop as one container, the way it ships
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+    ports:
+      - '5433:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U shop -d shop']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  app:
+    profiles: ['app']
+    image: ${SHOP_IMAGE:-corner-shop:local}
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '8080:8080'
+    environment:
+      ASPNETCORE_ENVIRONMENT: Staging
+      ConnectionStrings__Shop: Host=db;Database=shop;Username=shop;Password=shop
+      Database__MigrateOnStartup: 'true'
+      Payments__Provider: Sandbox
+      # Plain http on localhost. Production keeps the secure default.
+      Auth__RequireHttpsCookies: 'false'
+      Seed__AdminEmail: admin@cornershop.test
+      Seed__AdminPassword: local-admin-password
+    healthcheck:
+      # The runtime image has no curl, so bash makes the request itself.
+      test:
+        [
+          'CMD',
+          'bash',
+          '-c',
+          "exec 3<>/dev/tcp/localhost/8080 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ' 200 ' <&3",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 30

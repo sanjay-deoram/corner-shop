@@ -1,0 +1,62 @@
+[
+  {
+    "id": "01-free-shipping",
+    "report": "My cart was exactly $50.00 and I still paid for shipping. The banner says free from $50.",
+    "caughtBy": { "suite": "unit", "test": "Ships_free_from_50_dollars" }
+  },
+  {
+    "id": "02-missing-cent",
+    "report": "Finance: on some orders with SAVE10 the discount is one cent smaller than our own calculation.",
+    "caughtBy": { "suite": "unit", "test": "Half_a_cent_rounds_up" }
+  },
+  {
+    "id": "03-too-much-tax",
+    "report": "I used a coupon but I think I paid tax on the full price.",
+    "caughtBy": { "suite": "unit", "test": "Percentage_coupon_reduces_the_subtotal_and_the_tax" }
+  },
+  {
+    "id": "04-sold-too-many",
+    "report": "Warehouse: we had 5 consoles for the launch and 9 people have a paid order. It only happens at busy moments.",
+    "caughtBy": { "suite": "integration", "test": "Twenty_customers_cannot_buy_five_items" }
+  },
+  {
+    "id": "05-strange-order",
+    "report": "I changed a few characters in the address of my order page and saw what somebody else bought.",
+    "caughtBy": { "suite": "integration", "test": "Customers_cannot_read_each_others_orders" }
+  },
+  {
+    "id": "06-shrinking-stock",
+    "report": "The website says sold out, but there are 14 on the shelf. Nobody bought them.",
+    "caughtBy": { "suite": "integration", "test": "Declined_payment_puts_the_items_back_in_stock" }
+  },
+  {
+    "id": "07-charged-anyway",
+    "report": "The shop said my payment was declined, but the money left my account. The provider had an outage around that time.",
+    "caughtBy": { "suite": "integration", "test": "Timeout_means_we_do_not_know" }
+  },
+  {
+    "id": "08-search-percent",
+    "report": "Searching for \"100%\" also shows products that only contain \"100\".",
+    "caughtBy": { "suite": "integration", "test": "Special_characters_are_searched_literally" }
+  },
+  {
+    "id": "09-paid-twice",
+    "report": "The Wi-Fi on the train dropped while I was paying. I pressed Pay again and now I have two orders.",
+    "caughtBy": { "suite": "web", "test": "keeps the same key when the connection drops" }
+  },
+  {
+    "id": "10-cart-count",
+    "report": "I put three mugs in my cart but the top of the page says Cart (1).",
+    "caughtBy": { "suite": "web", "test": "counts items, not lines" }
+  },
+  {
+    "id": "11-dead-buttons",
+    "report": "Since this morning I can see the products, but nothing on the page reacts when I click it.",
+    "caughtBy": { "suite": "e2e", "test": "visitors see products and can search for one" }
+  },
+  {
+    "id": "12-no-next-page",
+    "report": "Since the last API release the website shows only the first 12 products. The API team says all their tests pass.",
+    "caughtBy": { "suite": "integration", "test": "Api_matches_the_committed_contract" }
+  }
+]

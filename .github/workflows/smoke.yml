@@ -1,0 +1,39 @@
+name: Smoke test
+
+# Checks a running shop from the outside. Call it from a deploy workflow after each deployment,
+# or start it by hand when someone asks "is the site up?".
+on:
+  workflow_call:
+    inputs:
+      url:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Address of the shop to check, for example https://staging.example.com
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          dotnet: 'false'
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:smoke
+        env:
+          E2E_BASE_URL: ${{ inputs.url }}
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: smoke-failure
+          path: tests/e2e/playwright-report
+          retention-days: 7

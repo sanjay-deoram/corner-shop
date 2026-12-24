@@ -1,0 +1,11 @@
+--- a/src/api/Shop.Domain/Pricing/PriceCalculator.cs
++++ b/src/api/Shop.Domain/Pricing/PriceCalculator.cs
+@@ -29,7 +29,7 @@ public sealed class PriceCalculator(TimeProvider clock)
+         var discount = DiscountFor(activeCoupon, subtotal);
+         var discountedSubtotal = subtotal - discount;
+         var shipping = ShippingFor(activeCoupon, discountedSubtotal);
+-        var tax = RoundToCents(discountedSubtotal * TaxRate);
++        var tax = RoundToCents(subtotal * TaxRate);
+ 
+         return new PriceBreakdown(
+             subtotal,

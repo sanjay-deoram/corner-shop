@@ -1,0 +1,24 @@
+{
+  "name": "@corner-shop/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "e2e": "playwright test --project=chromium --project=mobile",
+    "e2e:all-browsers": "playwright test",
+    "smoke": "playwright test --project=chromium --grep @smoke",
+    "ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "anti-patterns": "playwright test --config=anti-patterns/playwright.config.ts",
+    "lint": "tsc --noEmit && eslint ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.0.0",
+    "eslint": "^10.1.0",
+    "eslint-plugin-playwright": "^2.0.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.50.0"
+  }
+}

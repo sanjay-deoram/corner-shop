@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in the shop does not work as it should.
+labels: [bug]
+body:
+  - type: input
+    id: summary
+    attributes:
+      label: What goes wrong, in one sentence?
+      placeholder: Shipping is charged on a cart of exactly $50.00
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from an empty cart. Include exact products, amounts and codes.
+      placeholder: |
+        1. Add ...
+        2. Open the cart
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+      description: Where does the expectation come from? A requirement, the help page, common sense?
+    validations: { required: true }
+  - type: input
+    id: environment
+    attributes:
+      label: Where did it happen?
+      placeholder: Production, Chrome 143 on Android, signed in, around 14:20 UTC
+    validations: { required: true }
+  - type: dropdown
+    id: impact
+    attributes:
+      label: How bad is it?
+      options:
+        - Money, data or security at risk
+        - Customers cannot buy
+        - Customers can buy, but something is broken
+        - Cosmetic
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Screenshot, Playwright trace, trace id from the error response. Remove customer data first.

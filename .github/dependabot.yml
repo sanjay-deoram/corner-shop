@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      angular: { patterns: ['@angular/*', 'angular-eslint', 'typescript'] }
+      npm-minor: { update-types: [minor, patch] }
+  - package-ecosystem: nuget
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      nuget-minor: { update-types: [minor, patch] }
+  - package-ecosystem: github-actions
+    directories: ['/', '/.github/actions/setup']
+    schedule: { interval: weekly }
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }

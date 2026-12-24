@@ -1,0 +1,21 @@
+--- a/src/api/Shop.Api/Orders/CheckoutService.cs
++++ b/src/api/Shop.Api/Orders/CheckoutService.cs
+@@ -92,13 +92,14 @@ public sealed class CheckoutService(
+         {
+             // The check and the decrement are one SQL statement. Reading stock first and writing it
+             // afterwards would let two customers both see "1 left".
+-            var updated = await db.Products
+-                .Where(p => p.Id == line.ProductId && p.Stock >= line.Quantity)
+-                .ExecuteUpdateAsync(set => set.SetProperty(p => p.Stock, p => p.Stock - line.Quantity), ct);
+-            if (updated == 0)
++            var product = await db.Products.SingleAsync(p => p.Id == line.ProductId, ct);
++            if (product.Stock < line.Quantity)
+             {
+                 return line.ProductId; // Disposing the transaction rolls back the order and earlier lines.
+             }
++
++            product.Stock -= line.Quantity;
++            await db.SaveChangesAsync(ct);
+         }
+ 
+         await transaction.CommitAsync(ct);

@@ -1,0 +1,11 @@
+--- a/src/api/Shop.Api/Catalog/CatalogEndpoints.cs
++++ b/src/api/Shop.Api/Catalog/CatalogEndpoints.cs
+@@ -42,7 +42,7 @@ public static class CatalogEndpoints
+         var query = db.Products.AsNoTracking();
+         if (!string.IsNullOrWhiteSpace(search))
+         {
+-            query = query.Where(p => EF.Functions.ILike(p.Name, $"%{EscapeLike(search.Trim())}%", "\\"));
++            query = query.Where(p => EF.Functions.ILike(p.Name, $"%{search.Trim()}%", "\\"));
+         }
+ 
+         var total = await query.CountAsync(ct);

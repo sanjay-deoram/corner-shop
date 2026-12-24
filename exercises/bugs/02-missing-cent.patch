@@ -1,0 +1,9 @@
+--- a/src/api/Shop.Domain/Pricing/PriceCalculator.cs
++++ b/src/api/Shop.Domain/Pricing/PriceCalculator.cs
+@@ -71,5 +71,5 @@ public sealed class PriceCalculator(TimeProvider clock)
+     // .NET rounds midpoints to the nearest even digit by default (0.125 -> 0.12).
+     // Customers and accountants expect 0.13, so the mode is always explicit.
+     private static decimal RoundToCents(decimal amount) =>
+-        Math.Round(amount, 2, MidpointRounding.AwayFromZero);
++        Math.Round(amount, 2);
+ }

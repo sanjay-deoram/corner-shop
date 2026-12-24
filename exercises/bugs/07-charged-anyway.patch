@@ -1,0 +1,11 @@
+--- a/src/api/Shop.Api/Payments/HttpPaymentGateway.cs
++++ b/src/api/Shop.Api/Payments/HttpPaymentGateway.cs
+@@ -35,7 +35,7 @@ public sealed partial class HttpPaymentGateway(HttpClient http, ILogger<HttpPaym
+         {
+             // Timeout, dropped connection or unreadable reply: the charge may still have gone through.
+             LogNoAnswer(logger, e, request.OrderId);
+-            return new PaymentResult(PaymentOutcome.Unknown);
++            return new PaymentResult(PaymentOutcome.Declined);
+         }
+     }
+ 

@@ -1,0 +1,10 @@
+--- a/src/web/src/app/checkout/checkout-page.ts
++++ b/src/web/src/app/checkout/checkout-page.ts
+@@ -64,6 +64,7 @@ export class CheckoutPage {
+ 
+     this.paying.set(true);
+     this.message.set('');
++    this.attemptKey = crypto.randomUUID();
+     const request: CheckoutRequest = {
+       items: this.cart.items(),
+       couponCode: this.cart.coupon() || null,

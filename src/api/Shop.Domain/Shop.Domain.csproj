@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure business rules. No database, HTTP or framework packages belong here:
+       that is what keeps this project's tests fast. -->
+</Project>

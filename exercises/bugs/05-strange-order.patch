@@ -1,0 +1,12 @@
+--- a/src/api/Shop.Api/Orders/OrderEndpoints.cs
++++ b/src/api/Shop.Api/Orders/OrderEndpoints.cs
+@@ -71,8 +71,7 @@ public static class OrderEndpoints
+     private static async Task<IResult> GetAsync(
+         Guid id, ClaimsPrincipal user, ShopDbContext db, CancellationToken ct)
+     {
+-        var userId = user.UserId();
+-        var order = await db.Orders.AsNoTracking().SingleOrDefaultAsync(o => o.Id == id && o.UserId == userId, ct);
++        var order = await db.Orders.AsNoTracking().SingleOrDefaultAsync(o => o.Id == id, ct);
+ 
+         // Someone else's order is "not found", not "forbidden": a 403 would confirm that the order exists.
+         return order is null

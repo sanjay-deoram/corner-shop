@@ -1,0 +1,4 @@
+# Replace the team names with real ones. Reviewers listed here are requested automatically.
+# The contract and the pipeline affect everyone, so a change to them always gets a second look.
+/contracts/ @your-org/backend @your-org/frontend
+/.github/   @your-org/qa

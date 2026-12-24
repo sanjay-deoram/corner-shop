@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Bad tests, on purpose. They compile and pass, but CI never runs them. See docs/03-unit-tests.md. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\api\Shop.Domain\Shop.Domain.csproj" />
+  </ItemGroup>
+</Project>

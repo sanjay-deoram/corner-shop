@@ -1,0 +1,42 @@
+{
+  "name": "corner-shop",
+  "private": true,
+  "description": "A small shop used to teach production QA. Run `npm run help` to see every command.",
+  "workspaces": [
+    "src/web",
+    "tests/e2e"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "help": "node scripts/help.mjs",
+    "db": "docker compose up -d --wait db",
+    "db:reset": "docker compose down --volumes && npm run db",
+    "dev:api": "dotnet run --project src/api/Shop.Api",
+    "dev:web": "npm run start -w src/web",
+    "test": "npm run test:unit && npm run test:web && npm run test:integration",
+    "test:unit": "dotnet test --project tests/Shop.UnitTests",
+    "test:integration": "dotnet test --project tests/Shop.IntegrationTests",
+    "test:web": "npm run test -w src/web",
+    "test:smoke": "npm run smoke -w tests/e2e",
+    "test:e2e": "npm run e2e -w tests/e2e",
+    "test:mutation": "cd tests/Shop.UnitTests && dotnet stryker",
+    "lint": "npm run lint:format && npm run lint -w src/web && npm run lint -w tests/e2e",
+    "lint:format": "prettier --check .",
+    "format": "prettier --write . && dotnet format Shop.slnx",
+    "contract:update": "node scripts/contract.mjs update",
+    "contract:check": "node scripts/contract.mjs check",
+    "bug": "node scripts/bug-hunt.mjs"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "prettier": "^3.8.1"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false,
+    "esbuild": false,
+    "lmdb": false,
+    "msgpackr-extract": false
+  }
+}

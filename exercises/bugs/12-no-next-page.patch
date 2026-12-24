@@ -1,0 +1,17 @@
+--- a/src/api/Shop.Api/Catalog/CatalogEndpoints.cs
++++ b/src/api/Shop.Api/Catalog/CatalogEndpoints.cs
+@@ -1,4 +1,5 @@
+ using System.ComponentModel.DataAnnotations;
++using System.Text.Json.Serialization;
+ using Microsoft.EntityFrameworkCore;
+ using Shop.Api.Auth;
+ using Shop.Api.Data;
+@@ -11,7 +12,7 @@ public sealed record ProductResponse(Guid Id, string Name, string Category, deci
+     public static ProductResponse From(Product p) => new(p.Id, p.Name, p.Category, p.Price, p.Stock);
+ }
+ 
+-public sealed record ProductPage(IReadOnlyList<ProductResponse> Items, int Page, int PageSize, int TotalItems);
++public sealed record ProductPage(IReadOnlyList<ProductResponse> Items, int Page, int PageSize, [property: JsonPropertyName("total")] int TotalItems);
+ 
+ public sealed record SaveProductRequest(
+     [property: Required, StringLength(200)] string Name,
