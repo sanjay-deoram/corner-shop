@@ -6,6 +6,7 @@ import type { Product, ProductPage } from '../api/models';
 import { Cart } from '../cart/cart';
 
 const PAGE_SIZE = 12;
+const HIGHEST_PAGE_THE_API_ACCEPTS = 10_000;
 
 @Component({
   selector: 'app-catalog-page',
@@ -32,8 +33,17 @@ const PAGE_SIZE = 12;
       </div>
     } @else if (products.hasValue()) {
       <p class="muted" role="status">{{ products.value().totalItems }} products</p>
-      @if (products.value().items.length === 0) {
-        <p class="notice">Nothing matches "{{ q() }}". Try a shorter word.</p>
+      @if (pageIsGone()) {
+        <div class="notice">
+          <p>This page does not exist any more.</p>
+          <a [routerLink]="[]" [queryParams]="{ page: null }" queryParamsHandling="merge"
+            >Go to the first page</a
+          >
+        </div>
+      } @else if (products.value().totalItems === 0) {
+        <p class="notice">
+          {{ q() ? 'Nothing matches "' + q() + '". Try a shorter word.' : 'There are no products yet.' }}
+        </p>
       }
       <ul class="products">
         @for (product of products.value().items; track product.id) {
@@ -59,7 +69,7 @@ const PAGE_SIZE = 12;
           </li>
         }
       </ul>
-      @if (lastPage() > 1) {
+      @if (lastPage() > 1 && !pageIsGone()) {
         <nav class="pages" aria-label="Pages">
           @if (pageNumber() > 1) {
             <a [routerLink]="[]" [queryParams]="{ page: pageNumber() - 1 }" queryParamsHandling="merge"
@@ -89,13 +99,22 @@ export class CatalogPage {
   readonly q = input<string>();
   readonly page = input(1, { transform: (value: unknown) => numberAttribute(value, 1) });
 
-  protected readonly pageNumber = computed(() => Math.max(1, Math.trunc(this.page())));
+  protected readonly pageNumber = computed(() =>
+    Math.min(Math.max(1, Math.trunc(this.page())), HIGHEST_PAGE_THE_API_ACCEPTS),
+  );
   protected readonly products = httpResource<ProductPage>(() => ({
     url: '/api/products',
     params: { search: this.q() ?? '', page: this.pageNumber(), pageSize: PAGE_SIZE },
   }));
   protected readonly lastPage = computed(() =>
     this.products.hasValue() ? Math.ceil(this.products.value().totalItems / PAGE_SIZE) : 1,
+  );
+  /** Old bookmarks and shared links can point past the last page. That is not the same as "nothing found". */
+  protected readonly pageIsGone = computed(
+    () =>
+      this.products.hasValue() &&
+      this.products.value().items.length === 0 &&
+      this.products.value().totalItems > 0,
   );
   protected readonly added = signal('');
 
