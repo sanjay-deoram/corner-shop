@@ -97,6 +97,32 @@ state in between. Forbidden: cancelling twice, cancelling a failed order.
 The late click is the interesting one: the page was opened at minute 29 and clicked at minute 31. Hiding a button is never
 a check. The server decides.
 
+## Lesson 4: the ending without a test
+
+`404 product_not_found`. `QuoteTests` checks it for the cart, but nothing checks it for the checkout. It happens when a
+product is removed while it is still in somebody's cart. Add this to `CheckoutTests.cs`:
+
+```csharp
+[Fact]
+public async Task Product_that_no_longer_exists_stops_the_checkout()
+{
+    var available = await api.CreateProductAsync(stock: 5);
+    var shopper = await api.CreateShopperAsync();
+    List<CartItem> items = [new(available.Id, 1), new(Guid.NewGuid(), 1)];
+
+    var response = await shopper.CheckoutAsync(new CheckoutRequest(items, null, 20.00m, "tok_visa"));
+
+    await response.AssertProblemAsync(HttpStatusCode.NotFound, "product_not_found");
+    Assert.Equal(5, await api.StockOfAsync(available));
+    Assert.Empty(await api.OrdersContainingAsync(available));
+}
+```
+
+The product that does exist is in the cart for a reason: it shows that nothing was reserved or ordered.
+
+To prove that it can fail, let `ProductsMissing` in `OrderEndpoints.cs` return `Results.Ok()`. The 60 existing tests stay
+green. Only yours turns red.
+
 ## Lesson 13: the last relative
 
 **1.** The search text. The box stops at 100 characters, but the address does not, and the API refuses anything longer. So a

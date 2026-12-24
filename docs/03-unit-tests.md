@@ -94,6 +94,20 @@ never make a coverage percentage the goal: people will reach it with tests like 
 **Mutation testing** answers the better question. A tool changes your code (`>=` to `>`, `+` to `-`) and runs the
 tests. If they stay green, the change "survived" and you have found a hole:
 
+```mermaid
+flowchart LR
+    change["Tool breaks<br/>one line"] --> run["Run the tests"]
+    run --> q{"Any test red?"}
+    q -- yes --> killed["Killed<br/>your tests noticed"]
+    q -- no --> survived["Survived<br/>nobody noticed"]
+    survived --> write["Write the<br/>missing test"]
+    class killed good
+    class survived bad
+
+    classDef good fill:#dff3e4,stroke:#1d7a3e,color:#0b3018
+    classDef bad fill:#fde2e0,stroke:#b3261e,color:#3b0906
+```
+
 ```bash
 npm run test:mutation      # about 20 seconds, then open the HTML report it names
 ```

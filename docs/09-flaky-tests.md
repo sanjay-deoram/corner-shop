@@ -35,6 +35,21 @@ check it under load.
 
 ## What to do
 
+```mermaid
+flowchart TD
+    red(["Red, then green,<br/>without a change"]) --> time{{"Time to look into it today?"}}
+    time -- no --> quarantine["Out of the required run,<br/>with an owner and a date"]
+    quarantine -- on that date --> repeat
+    time -- yes --> repeat["Run it 20 times, no retries"]
+    repeat -- sometimes red --> compare["Compare a red trace<br/>with a green one"]
+    compare --> cause{{"Whose fault?"}}
+    cause -- the test --> fixtest["Fix the cause,<br/>not the waiting time"]
+    cause -- the shop --> bug["A real bug: fix the shop"]
+    fixtest --> again["Run it 20 times again"]
+    bug --> again
+    again -- always green --> done["Back in the required run"]
+```
+
 1. **Reproduce it.** Many rounds, no retries:
 
    ```bash

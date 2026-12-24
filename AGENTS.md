@@ -32,12 +32,18 @@ Run `npm run help` for the full list. Everything runs from the repository root.
 - Never weaken or delete a test to get a green run. If a test is wrong, explain why.
 - Smoke tests are read-only and assume nothing about the data. They run in production.
 
+## Rules for docs
+
+- Diagrams are Mermaid blocks inside the Markdown, never images. Draw one only when something moves or branches.
+- Numbers, test names and commands in the lessons are real. If you change them in the code, change them there too.
+
 ## Do not touch
 
 - `tests/Shop.AntiPatterns` and `tests/e2e/anti-patterns` are bad on purpose. Do not fix them or copy from them.
 - `src/web/src/app/api/schema.d.ts`, `contracts/openapi.json` and `Data/Migrations` are generated.
 - `exercises/bugs/*.patch` must keep applying. If you change a line that a patch touches, update the patch.
-- `SignInPage` has no component tests, and no test covers the cookie flags. Both are exercises.
+- `SignInPage` has no component tests, and no test covers the cookie flags, a missing product at checkout, or a search
+  text above the API's limit. All four are exercises.
 
 ## Done means
 

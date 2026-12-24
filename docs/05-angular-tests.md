@@ -24,6 +24,15 @@ either. Fix the page, not the test. `data-testid` is the last resort, for things
 
 ## Four states for every page that loads data
 
+```mermaid
+flowchart LR
+    open(["Page opens"]) --> loading["Loading"]
+    loading -- products arrive --> data["Data"]
+    loading -- nothing found --> empty["Empty"]
+    loading -- server fails --> error["Error"]
+    error -- Try again --> loading
+```
+
 | State   | Question                                           | Test in `catalog-page.spec.ts`                         |
 | ------- | -------------------------------------------------- | ------------------------------------------------------ |
 | Loading | Does the customer see that something is happening? | `shows that it is loading, then the products`          |

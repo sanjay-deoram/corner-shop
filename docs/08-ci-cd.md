@@ -6,12 +6,24 @@ A test nobody runs protects nothing. CI runs them for every change, on a clean m
 
 ## What happens to a pull request
 
-```text
-            ┌─ lint           format, code rules, contract up to date
-            ├─ unit           C# and Angular
-push ───────┼─ integration    API and real PostgreSQL
-            └─ image ── e2e   build the container, then test that container
-                   all of them ──► ci-gate ──► merge allowed
+```mermaid
+flowchart LR
+    push(["Push"]) --> lint["lint<br/>format, code rules, contract"]
+    push --> unit["unit<br/>C# and Angular"]
+    push --> integration["integration<br/>API and real PostgreSQL"]
+    push --> image["image<br/>build the container"]
+    image --> e2e["e2e<br/>test that container"]
+    lint --> gate{"ci-gate"}
+    unit --> gate
+    integration --> gate
+    e2e --> gate
+    gate -- all passed --> merge["Merge allowed"]
+    gate -- anything else --> blocked["Merge blocked"]
+    class merge good
+    class blocked bad
+
+    classDef good fill:#dff3e4,stroke:#1d7a3e,color:#0b3018
+    classDef bad fill:#fde2e0,stroke:#b3261e,color:#3b0906
 ```
 
 The jobs run side by side, so the total time is that of the slowest path.
@@ -56,6 +68,24 @@ Without this, everything above is only advice.
 ## After the merge: deploying
 
 This repository has no server to deploy to, so your company's version of this part will differ. The order should not:
+
+```mermaid
+flowchart TD
+    merge(["Merged"]) --> staging["Put the tested image<br/>on staging"]
+    staging --> s1{{"Smoke tests on staging"}}
+    s1 -- red --> stop["Stop.<br/>Customers saw nothing"]
+    s1 -- green --> prod["Put the same image<br/>on production"]
+    prod --> s2{{"Smoke tests on production"}}
+    s2 -- red --> back["Put the previous<br/>image back"]
+    s2 -- green --> done["Done. Keep watching"]
+    class done good
+    class stop,back bad
+
+    classDef good fill:#dff3e4,stroke:#1d7a3e,color:#0b3018
+    classDef bad fill:#fde2e0,stroke:#b3261e,color:#3b0906
+```
+
+As a workflow:
 
 ```yaml
 jobs:

@@ -8,6 +8,21 @@ That is more than "finding bugs". A bug found by a customer costs a refund, a su
 The same bug found two minutes after a developer typed it costs two minutes. Most of what you build is
 about moving that moment earlier.
 
+The later a bug is found, the more people it costs time:
+
+```mermaid
+flowchart LR
+    idea["Before the code<br/><b>one question</b>"] --> typing["While coding<br/><b>two minutes</b>"]
+    typing --> pr["In the pull request<br/><b>an hour</b>"]
+    pr --> staging["Before the release<br/><b>a day,<br/>and a delay</b>"]
+    staging --> live["At the customer<br/><b>refunds,<br/>support, trust</b>"]
+    class idea,typing good
+    class live bad
+
+    classDef good fill:#dff3e4,stroke:#1d7a3e,color:#0b3018
+    classDef bad fill:#fde2e0,stroke:#b3261e,color:#3b0906
+```
+
 You are not a gatekeeper who says yes or no at the end. If quality is one person's job, everyone else stops
 doing it. Developers write tests too. You make that easy, you know where the risks are, and you notice
 what nobody thought of.

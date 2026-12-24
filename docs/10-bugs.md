@@ -40,6 +40,19 @@ owner decides priority, using your judgement.
 5. **Write the failing test**, at the lowest level that shows it.
 6. Fix it, or hand it over with the test. See it turn green.
 
+Step 4 decides nearly everything that follows:
+
+```mermaid
+flowchart TD
+    see(["Something looks wrong"]) --> net{"Network tab: is the<br/>API's answer correct?"}
+    net -- no --> rule{"Is one rule or<br/>calculation wrong?"}
+    rule -- yes --> unit["Unit test"]
+    rule -- no --> integration["Integration test"]
+    net -- yes --> page{"Is the page's text<br/>or behaviour wrong?"}
+    page -- yes --> angular["Angular test"]
+    page -- "no, it is layout<br/>or the browser" --> e2e["E2E test"]
+```
+
 ## After a bug reached customers
 
 Ask "**how could this get through?**", not "who did it?". Usually it is one of these:

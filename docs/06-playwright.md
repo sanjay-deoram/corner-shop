@@ -18,6 +18,17 @@ Before you add one here, ask: **could a faster test catch this?**
 
 ## Three building blocks
 
+```mermaid
+flowchart LR
+    spec["Spec<br/>the customer's story,<br/>and every expect"]
+    fixtures["Fixtures<br/>product, customer"]
+    pages["Page objects<br/>where things are"]
+    spec -- "I need..." --> fixtures
+    spec -- "I do..." --> pages
+    fixtures -- "fast, through the API" --> shop["The shop"]
+    pages -- "in the browser" --> shop
+```
+
 **Fixtures** (`fixtures/test.ts`) prepare things. A test names what it needs and gets it:
 
 ```ts

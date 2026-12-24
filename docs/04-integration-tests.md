@@ -42,6 +42,35 @@ customer or product.
 
 What you must never do is rely on data another test left behind, or on "the first product in the table".
 
+## What happens when a customer pays
+
+This is `CheckoutService.cs` in one picture. Each box without an arrow going out is a way it can end:
+
+```mermaid
+flowchart TD
+    start(["Customer presses Pay"]) --> seen{{"Seen this key before?"}}
+    seen -- "yes,<br/>same cart" --> replay["The first<br/>answer again"]
+    seen -- "yes,<br/>other cart" --> reused["422<br/>idempotency_key_reused"]
+    seen -- no --> exists{{"Do all products<br/>still exist?"}}
+    exists -- no --> missing["404<br/>product_not_found"]
+    exists -- yes --> price{{"Still the price<br/>the customer saw?"}}
+    price -- no --> changed["409<br/>price_changed"]
+    price -- yes --> reserve{{"Save the order and<br/>reserve the stock,<br/>all or nothing"}}
+    reserve -- not enough --> sold["409<br/>out_of_stock"]
+    reserve -- reserved ---> charge{{"Ask the<br/>payment provider"}}
+    charge -- approved --> paid["Paid"]
+    charge -- declined --> failed["402<br/>payment_declined<br/>stock goes back"]
+    charge -- no answer --> review["In review<br/>stock stays<br/>reserved"]
+    class paid,replay good
+    class failed,sold,changed,missing,reused bad
+
+    classDef good fill:#dff3e4,stroke:#1d7a3e,color:#0b3018
+    classDef bad fill:#fde2e0,stroke:#b3261e,color:#3b0906
+```
+
+A picture like this is also a tool. Write the name of a test next to every ending, and the ones without a name are your
+holes. This one has exactly one hole. You will find it in "Try it" below.
+
 ## The four tests every shop needs
 
 ### 1. Two customers, one item
@@ -55,12 +84,22 @@ product.Stock -= quantity;
 await db.SaveChangesAsync();
 ```
 
-| Time | Anna                | Ben                 | Stock in database |
-| ---- | ------------------- | ------------------- | ----------------- |
-| 1    | reads stock: 1      |                     | 1                 |
-| 2    |                     | reads stock: 1      | 1                 |
-| 3    | writes 0, gets item |                     | 0                 |
-| 4    |                     | writes 0, gets item | 0                 |
+```mermaid
+sequenceDiagram
+    participant Anna
+    participant DB as Database
+    participant Ben
+    Note over DB: stock is 1
+    Anna->>DB: how many are left?
+    DB-->>Anna: 1
+    Ben->>DB: how many are left?
+    DB-->>Ben: 1
+    Anna->>DB: set stock to 0
+    Note over Anna: order paid
+    Ben->>DB: set stock to 0
+    Note over Ben: order paid
+    Note over DB: stock is 0, sold 2
+```
 
 Two orders, one item, and the stock never even goes below zero, so no alarm rings. The fix is to check and
 change in **one** SQL statement, and see how many rows changed:
@@ -69,6 +108,23 @@ change in **one** SQL statement, and see how many rows changed:
 var updated = await db.Products
     .Where(p => p.Id == line.ProductId && p.Stock >= line.Quantity)
     .ExecuteUpdateAsync(set => set.SetProperty(p => p.Stock, p => p.Stock - line.Quantity), ct);
+```
+
+```mermaid
+sequenceDiagram
+    participant Anna
+    participant DB as Database
+    participant Ben
+    Note over DB: stock is 1
+    Anna->>DB: take 1, but only if there is 1
+    Note over DB: row is locked
+    Ben->>DB: take 1, but only if there is 1
+    Note over Ben: has to wait
+    DB-->>Anna: 1 row changed
+    Note over Anna: order paid
+    DB-->>Ben: 0 rows changed
+    Note over Ben: sold out
+    Note over DB: stock is 0, sold 1
 ```
 
 A test that buys one after the other passes with both versions. `Twenty_customers_cannot_buy_five_items` sends 20
@@ -80,6 +136,21 @@ Customers double-click. Phones retry. So the website sends an `Idempotency-Key` 
 means the same purchase. `IdempotencyTests` checks it from all sides. The nastiest case is
 `Simultaneous_copies_of_the_last_item_all_get_the_same_order`: if the code reserved the stock **before** saving the
 order, the second copy would hear "sold out" because of its own twin.
+
+```mermaid
+sequenceDiagram
+    participant Phone
+    participant Shop
+    participant Bank
+    Phone->>Shop: pay, key abc
+    Shop->>Bank: charge $64.80
+    Bank-->>Shop: approved
+    Shop--xPhone: "thank you" gets lost
+    Note over Phone: customer presses Pay again
+    Phone->>Shop: pay, key abc
+    Note over Shop: key abc is known
+    Shop-->>Phone: the same order, no new charge
+```
 
 ### 3. No answer from someone else's system
 
@@ -98,7 +169,16 @@ the order exists.
 
 ## The contract with the website
 
-`contracts/openapi.json` describes the API. The Angular types are generated from it. If someone renames a field:
+`contracts/openapi.json` describes the API. The Angular types are generated from it:
+
+```mermaid
+flowchart LR
+    api["API<br/>(C#)"] -- "ContractTests:<br/>still the same?" --> file["contracts/openapi.json"]
+    file -- "contract:update<br/>writes the types" --> types["schema.d.ts"]
+    types -- "compiler:<br/>does it fit?" --> web["Website<br/>(Angular)"]
+```
+
+If someone renames a field:
 
 1. `ContractTests` fails, because the API no longer matches the file.
 2. The developer runs `npm run contract:update`, and the change shows up in the pull request.
@@ -132,6 +212,9 @@ refused, prove first that it was there.
 
 ## Try it
 
-Bugs 04 to 08 and 12. For 04, first write a test that buys the items one after another, and see it stay green.
+1. Bugs 04 to 08 and 12. For 04, first write a test that buys the items one after another, and see it stay green.
+2. Take the picture of the checkout, and write the name of a test in `tests/Shop.IntegrationTests/Checkout` next to every
+   ending. One ending has none. Write that test, and prove that it can fail. The answer is in
+   [exercises/answers.md](../exercises/answers.md).
 
 Next: [Angular tests](05-angular-tests.md)

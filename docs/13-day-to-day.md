@@ -13,6 +13,15 @@ arrives, and when a developer says "it is fixed, can you test it?"
 
 ## A new feature
 
+```mermaid
+flowchart LR
+    ask["<b>Before</b><br/>questions,<br/>test list"] --> build["<b>During</b><br/>code and tests<br/>together"]
+    build --> review["<b>Pull request</b><br/>review the tests,<br/>CI green"]
+    review --> explore["<b>Staging</b><br/>try to<br/>break it"]
+    explore --> live["<b>Live</b><br/>smoke tests,<br/>then watch"]
+    explore -- found something --> build
+```
+
 1. **Before the code.** Ask the seven questions from [lesson 1](01-what-qa-is.md) and agree on a test list with the
    developer: what is tested, and at which level. Twenty minutes here saves days later.
 2. **During.** The developer writes the unit and integration tests, in the same pull request as the feature. "Tests come
@@ -26,6 +35,28 @@ arrives, and when a developer says "it is fixed, can you test it?"
 If you only hear about a feature when it is finished, that is the first thing to change.
 
 ## A new bug
+
+From the report to the day it can never come back unnoticed:
+
+```mermaid
+flowchart TD
+    report(["Bug reported"]) --> hurt{{"Losing money or<br/>data right now?"}}
+    hurt -- yes --> back["Roll back first"]
+    back --> repro
+    hurt -- no --> repro["Reproduce it, make it small"]
+    repro --> test["Write a test that is red"]
+    test --> fix["Fix the bug,<br/>the test turns green"]
+    fix --> relatives{{"Same mistake<br/>somewhere else?"}}
+    relatives -- yes --> test
+    relatives -- no --> hand["Repeat the steps by hand"]
+    hand --> merge["Merge and close"]
+    merge --> forever["The test runs on<br/>every pull request"]
+    class test bad
+    class fix,forever good
+
+    classDef good fill:#dff3e4,stroke:#1d7a3e,color:#0b3018
+    classDef bad fill:#fde2e0,stroke:#b3261e,color:#3b0906
+```
 
 1. **Are customers losing money or data right now?** Roll back first. Investigate afterwards.
 2. **Reproduce it**, and remove steps until nothing can be removed. [Lesson 10](10-bugs.md) shows how, and what a good

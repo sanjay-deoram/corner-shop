@@ -50,11 +50,16 @@ the code is written is the cheapest bug you will ever fix. The answer here is "a
 
 An order moves through states, and only some moves are allowed:
 
-```text
-Pending ──► Paid
-   │  └───► PaymentFailed
-   └──────► PaymentInReview ──► Paid
-                          └───► PaymentFailed
+```mermaid
+stateDiagram-v2
+    [*] --> Pending: customer pays
+    Pending --> Paid: approved
+    Pending --> PaymentFailed: declined
+    Pending --> PaymentInReview: no answer
+    PaymentInReview --> Paid: provider says yes
+    PaymentInReview --> PaymentFailed: provider says no
+    Paid --> [*]
+    PaymentFailed --> [*]
 ```
 
 Test each arrow. Then test the arrows that do **not** exist, such as Paid to PaymentFailed. `OrderStatusTests`

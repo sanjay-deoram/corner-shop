@@ -14,14 +14,39 @@ You can now write tests at four levels. This lesson is about **where** each test
 Put each test at the lowest level that can catch the bug. A low test is faster, fails for fewer reasons, and points
 closer to the mistake.
 
-```text
-Is it a rule or a calculation?                          → unit test
-Does it need the database, login or another system?     → integration test
-Is it about what one page shows or does?                → Angular test
-Does it only go wrong when everything works together,
-or would it stop customers from buying?                 → E2E test
-Would nobody care if it broke?                          → no test
+Each level starts at a different door of the shop:
+
+```mermaid
+flowchart LR
+    e2e(["E2E"]) -.-> web
+    angular(["Angular"]) -.-> web
+    integration(["Integration"]) -.-> api
+    unit(["Unit"]) -.-> rules
+    web["Website"] --> api["API"]
+    api --> rules["Business<br/>rules"]
+    api --> db[("Database")]
+    api --> pay["Payment<br/>provider"]
 ```
+
+E2E tests go all the way through. Angular tests stop at the website, because the API's answers are made up. Integration
+tests start at the API and use a real database. Unit tests see only the rules. The payment provider is a stand-in at every
+level, because nobody wants to pay for a test run.
+
+To find the right level for a new test, start at the top and follow the arrows:
+
+```mermaid
+flowchart TD
+    care{{"Would anybody care<br/>if it broke?"}} -- no --> none["No test"]
+    care -- yes --> rule{{"Is it a rule or a calculation?"}}
+    rule -- yes --> unit["Unit test"]
+    rule -- no --> page{{"Is it what one page<br/>shows or does?"}}
+    page -- yes --> angular["Angular test"]
+    page -- no --> server{{"Does it need the database,<br/>login or another system?"}}
+    server -- yes --> integration["Integration test"]
+    server -- "no, it only goes wrong when<br/>everything works together" --> e2e["E2E test"]
+```
+
+One exception: the few journeys that would stop customers from buying get an E2E test as well.
 
 The well-known drawing is a pyramid: many unit tests, some integration, few E2E. The exact shape is not the point.
 A shop with little logic and much data needs more integration tests. What you want to avoid is the upside-down
@@ -67,6 +92,13 @@ Suites also need pruning. Delete a test when the feature is gone, when a lower l
 nobody can say what it protects.
 
 ## What runs when
+
+```mermaid
+flowchart LR
+    code["Coding<br/><b>unit, Angular</b>"] --> pr["Pull request<br/><b>everything,<br/>one browser</b>"]
+    pr --> deploy["Deployment<br/><b>smoke</b>"]
+    deploy --> night["Every night<br/><b>all browsers,<br/>slow checks</b>"]
+```
 
 | Moment             | What                                                                         | Budget     |
 | ------------------ | ---------------------------------------------------------------------------- | ---------- |

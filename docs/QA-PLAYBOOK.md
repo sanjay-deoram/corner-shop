@@ -15,6 +15,27 @@ Stuck for more than an hour? Ask someone, and write down what was missing here.
 
 ## The whole idea on one page
 
+A change goes around this circle. Your work is in every step, and bugs that escape come back as tests:
+
+```mermaid
+flowchart TD
+    idea(["Idea or story"]) --> ask["Ask questions, list the risks<br/><b>lessons 1 and 2</b>"]
+    ask --> build["Code and tests together<br/><b>lessons 3 to 6</b>"]
+    build --> ci{{"Pull request: is CI green?<br/><b>lessons 7 to 9</b>"}}
+    ci -- no --> build
+    ci -- yes --> staging{{"Staging: smoke tests green,<br/>nothing found by hand?"}}
+    staging -- no --> build
+    staging -- yes --> live["Live: smoke tests,<br/>then keep watching<br/><b>lesson 8</b>"]
+    live --> bug["A customer finds a bug<br/><b>lessons 10 and 13</b>"]
+    bug --> red["Write a test that is red"]
+    red --> build
+    class live good
+    class bug,red bad
+
+    classDef good fill:#dff3e4,stroke:#1d7a3e,color:#0b3018
+    classDef bad fill:#fde2e0,stroke:#b3261e,color:#3b0906
+```
+
 1. **Your job is fast, honest feedback**: is this change safe to give to customers?
 2. **You cannot test everything, so choose by risk.** Money, customer data and "can they buy?" come first.
 3. **Put each test at the lowest level that can catch the bug.** Lower is faster and points closer to the cause.
@@ -71,7 +92,7 @@ npm run bug stop
 time.
 **Do**: bugs 05, 06, 07, 08 and 12, then 04.
 
-**Check**: draw the table of Anna and Ben buying the last item, from memory. Then explain why a timeout is not a "no".
+**Check**: draw the picture of Anna and Ben buying the last item, from memory. Then explain why a timeout is not a "no".
 
 ## Step 6. Angular tests
 

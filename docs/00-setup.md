@@ -45,6 +45,17 @@ End-to-end tests leave products called `E2E ...` in your local database. `npm ru
 
 ## What is where
 
+```mermaid
+flowchart LR
+    customer(["Customer"]) --> web["Angular website"]
+    web -- "asks for prices, sends orders" --> api["API"]
+    api --> rules["Business rules"]
+    api --> db[("PostgreSQL")]
+    api --> pay["Payment provider<br/>(another company)"]
+```
+
+On your machine the payment provider is replaced by a simple stand-in. Everything else is real.
+
 ```text
 src/api/Shop.Domain       business rules: prices, coupons, order status. No database, no HTTP.
 src/api/Shop.Api          HTTP endpoints, database, payment provider

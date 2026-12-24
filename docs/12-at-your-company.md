@@ -3,6 +3,13 @@
 Your company's shop is bigger, older and messier than this one. Do not copy this repository into it. Copy the
 **order** in which you build things, and the patterns.
 
+```mermaid
+flowchart LR
+    look["Weeks 1-2<br/><b>look and listen</b>"] --> thin["Weeks 3-4<br/><b>one smoke test,<br/>all the way into CI</b>"]
+    thin --> risks["Months 2-3<br/><b>the big risks</b>"]
+    risks --> always["From then on<br/><b>every bug<br/>gets a test</b>"]
+```
+
 ## Weeks 1 and 2: look and listen
 
 Write no automation yet. Find out:
